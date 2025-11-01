@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura - Luxury Beauty</title>
+    <meta name="description" content="Discover curated luxury beauty, skincare, makeup, and fragrance. Shop the finest brands via Amazon's Luxury Stores.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-serif { 
+            font-family: 'Playfair+Display', serif; 
+        }
+        .font-sans { 
+            font-family: 'Lato', sans-serif; 
+        }
+        body {
+            font-family: 'Lato', sans-serif;
+            color: #333;
+        }
+        
+        #scrollToTopBtn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #111827;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: none; 
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0.9;
+            transition: opacity 0.3s, transform 0.3s, display 0.3s;
+            z-index: 100;
+        }
+
+        #scrollToTopBtn:hover {
+            opacity: 1;
+            transform: scale(1.05);
+        }
+        
+        .category-card {
+            transition: transform 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+            z-index: 0;
+            position: relative;
+        }
+
+        .category-card-highlighted {
+            transform: scale(1.05);
+            border-width: 2px;
+            border-color: #111827; 
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-6 flex justify-between items-center">
+            <div class="text-3xl font-serif font-bold text-gray-900">
+                <a href="index.html">Aura</a>
+            </div>
+            
+            <div class="hidden md:flex space-x-10 text-gray-700 font-medium tracking-wider">
+                <a href="#categories" id="skincare-link" class="hover:text-gray-900 transition-colors">Skincare</a>
+                <a href="#categories" id="makeup-link" class="hover:text-gray-900 transition-colors">Makeup</a>
+                <a href="#categories" id="fragrance-link" class="hover:text-gray-900 transition-colors">Fragrance</a>
+                <a href="#products" class="hover:text-gray-900 transition-colors">New Arrivals</a>
+                <a href="#blog-preview" class="hover:text-gray-900 transition-colors">Blog</a>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <button id="search-trigger-btn" class="text-gray-600 hover:text-gray-900">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </nav>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white shadow-lg absolute top-[90px] left-0 w-full z-40">
+            <div class="flex flex-col space-y-4 p-6">
+                <a href="#categories" id="skincare-link-mobile" class="block text-gray-700 font-medium hover:text-gray-900">Skincare</a>
+                <a href="#categories" id="makeup-link-mobile" class="block text-gray-700 font-medium hover:text-gray-900">Makeup</a>
+                <a href="#categories" id="fragrance-link-mobile" class="block text-gray-700 font-medium hover:text-gray-900">Fragrance</a>
+                <a href="#products" class="block text-gray-700 font-medium hover:text-gray-900">New Arrivals</a>
+                <a href="#blog-preview" class="block text-gray-700 font-medium hover:text-gray-900">Blog</a>
+            </div>
+        </div>
+    </header>
+
+    <div id="search-overlay" class="hidden fixed inset-0 bg-black/70 z-50 justify-center items-start pt-20 md:pt-32">
+        <div class="relative bg-white p-4 md:p-6 rounded-lg shadow-xl w-11/12 max-w-2xl">
+            <button id="close-search-btn" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+            <h3 class="text-xl font-serif text-gray-900 mb-4">Search Amazon Beauty</h3>
+            <form id="amazon-search-form" class="flex gap-2">
+                <input id="amazon-search-input" type="text" placeholder="Search for products..." class="flex-grow w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-gray-900">
+                <button type="submit" class="bg-gray-900 text-white px-6 py-3 rounded-lg font-bold hover:bg-gray-700 transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <main class="font-sans">
+
+        <section class="relative h-[80vh] min-h-[500px]">
+            <div class="absolute inset-0">
+                <img src="Images/Luxury Beauty Products.jpg" 
+                     alt="Luxury beauty products" 
+                     class="w-full h-full object-cover">
+            </div>
+            
+            <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                <div class="text-center text-white p-8 max-w-2xl">
+                    <h1 class="text-5xl md:text-7xl font-serif font-bold mb-4">Define Your Elegance</h1>
+                    <p class="text-lg md:text-xl mb-8 font-light tracking-wide">
+                        Discover curated luxury beauty from the world's finest brands, delivered by Amazon.
+                    </p>
+                    <a href="#products" 
+                       class="inline-block bg-white text-gray-900 font-bold py-3 px-10 rounded-full text-lg tracking-wider uppercase hover:bg-gray-200 transition-colors">
+                        Shop The Collection
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="categories" class="py-20">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-serif text-center mb-12 text-gray-900">Shop by Category</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <a href="#categories" id="skincare-card" class="category-card relative h-[500px] rounded-lg overflow-hidden shadow-xl group">
+                        <img src="Images/Skincare.jpeg" alt="Skincare" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white text-3xl font-serif">Skincare</span>
+                        </div>
+                    </a>
+                    
+                    <a href="#categories" id="makeup-card" class="category-card relative h-[500px] rounded-lg overflow-hidden shadow-xl group">
+                        <img src="Images/Makeup.jpeg" alt="Makeup" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white text-3xl font-serif">Makeup</span>
+                        </div>
+                    </a>
+                    
+                    <a href="#categories" id="fragrance-card" class="category-card relative h-[500px] rounded-lg overflow-hidden shadow-xl group">
+                        <img src="Images/Fragrance.jpeg" alt="Fragrance" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                            <span class="text-white text-3xl font-serif">Fragrance</span>
+                        </div>
+                    </a>
+                    
+                </div>
+            </div>
+        </section>
+
+        <section id="products" class="py-20 bg-gray-900">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-serif text-center mb-12 text-white">Featured Collection</h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="https_www.amazon.com/dp/B00EXAMPLE1?tag=YOUR_TAG-20" target="_blank" class="block">
+                             <img src="Images/The Elixir Serum.jpg" 
+                                 alt="The Elixir Serum" 
+                                 class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500">Luxury Brand</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="https://www.amazon.com/dp/B00EXAMPLE1?tag=YOUR_TAG-20" target="_blank" class="hover:underline">
+                                    The Elixir Serum
+                                </a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">A rejuvenating serum that combines rare botanicals with modern science.</p>
+                            
+                            <a href="https://www.amazon.com/dp/B00EXAMPLE1?tag=YOUR_TAG-20" 
+                               target="_blank" 
+                               class="flex items-center justify-center gap-2 w-full bg-gray-900 text-white text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-700 transition-colors">
+                                <span>Shop Now</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="https_www.amazon.com/dp/B00EXAMPLE2?tag=YOUR_TAG-20" target="_blank" class="block">
+                             <img src="Images/Velvet Matte Lipstick.jpg" 
+                                 alt="Velvet Matte Lipstick" 
+                                 class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500">Prestige Cosmetics</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="https://www.amazon.com/dp/B00EXAMPLE2?tag=YOUR_TAG-20" target="_blank" class="hover:underline">
+                                    Velvet Matte Lipstick
+                                </a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">A rich, long-lasting matte lipstick with a comfortable, velvety finish.</p>
+                            
+                            <a href="https://www.amazon.com/dp/B00EXAMPLE2?tag=YOUR_TAG-20" 
+                               target="_blank" 
+                               class="flex items-center justify-center gap-2 w-full bg-gray-900 text-white text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-700 transition-colors">
+                                <span>Shop Now</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="https_www.amazon.com/dp/B00EXAMPLE3?tag=YOUR_TAG-20" target="_blank" class="block">
+                             <img src="Images/Noir Eau De Parfum.avif" 
+                                 alt="Noir Eau De Parfum" 
+                                 class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500">Artisan Fragrance</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="https://www.amazon.com/dp/B00EXAMPLE3?tag=YOUR_TAG-20" target="_blank" class="hover:underline">
+                                    Noir Eau De Parfum
+                                </a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">A mysterious and captivating scent with notes of jasmine, saffron, and cedar.</p>
+                            
+                            <a href="https://www.amazon.com/dp/B00EXAMPLE3?tag=YOUR_TAG-20" 
+                               target="_blank" 
+                               class="flex items-center justify-center gap-2 w-full bg-gray-900 text-white text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-700 transition-colors">
+                                <span>Shop Now</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="https_www.amazon.com/dp/B00EXAMPLE4?tag=YOUR_TAG-20" target="_blank" class="block">
+                             <img src="Images/Pure Cleansing Balm.webp" 
+                                 alt="Pure Cleansing Balm" 
+                                 class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500">Organic Skincare</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="https://www.amazon.com/dp/B00EXAMPLE4?tag=YOUR_TAG-20" target="_blank" class="hover:underline">
+                                    Pure Cleansing Balm
+                                </a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">A gentle, melting balm that removes all traces of makeup and impurities.</p>
+                            
+                            <a href="https://www.amazon.com/dp/B00EXAMPLE4?tag=YOUR_TAG-20" 
+                               target="_blank" 
+                               class="flex items-center justify-center gap-2 w-full bg-gray-900 text-white text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-700 transition-colors">
+                                <span>Shop Now</span>
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                            </a>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+        
+        <section id="blog-preview" class="py-20 bg-white">
+            <div class="container mx-auto px-6">
+                <h2 class="text-4xl font-serif text-center mb-12 text-gray-900">From the Aura Journal</h2>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="glass-skin-routine.html" class="block">
+                            <img src="Images/The 5-Step Glass Skin Routine.webp" alt="Glass Skin Routine" class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Guide</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="glass-skin-routine.html" class="hover:underline">The 5-Step Glass Skin Routine</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">Achieve flawless, luminous skin with these essential steps and product recommendations.</p>
+                            <a href="glass-skin-routine.html" class="flex items-center justify-center gap-2 w-full bg-white text-gray-900 border border-gray-900 text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors">
+                                <span>Read More</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="lipstick-trends.html" class="block">
+                            <img src="Images/Best Lipstick Shades for 2025.webp" alt="Lipstick Shades" class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">Trends</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="lipstick-trends.html" class="hover:underline">Best Lipstick Shades for 2025</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">Discover the must-have lipstick colors that are dominating the luxury beauty scene this year.</p>
+                            <a href="lipstick-trends.html" class="flex items-center justify-center gap-2 w-full bg-white text-gray-900 border border-gray-900 text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors">
+                                <span>Read More</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="bg-white shadow-lg rounded-lg overflow-hidden flex flex-col transition-all duration-300 ease-in-out hover:scale-105 hover:border-2 hover:border-gray-900">
+                        <a href="signature-scent.html" class="block">
+                            <img src="Images/How to Find Your Signature Scent.webp" alt="Finding Signature Scent" class="w-full h-64 object-cover">
+                        </a>
+                        <div class="p-6 flex flex-col flex-grow">
+                            <span class="text-sm text-gray-500 uppercase tracking-wider">How-To</span>
+                            <h3 class="text-xl font-serif font-bold my-2 text-gray-900">
+                                <a href="signature-scent.html" class="hover:underline">How to Find Your Signature Scent</a>
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4 flex-grow">A guide to understanding fragrance notes and choosing the perfume that truly represents you.</p>
+                            <a href="signature-scent.html" class="flex items-center justify-center gap-2 w-full bg-white text-gray-900 border border-gray-900 text-center font-bold py-3 px-6 rounded-lg uppercase tracking-wider hover:bg-gray-900 hover:text-white transition-colors">
+                                <span>Read More</span>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section class="py-20 bg-gray-50">
+            <div class="container mx-auto px-6 text-center max-w-3xl">
+                <h2 class="text-4xl font-serif mb-6 text-gray-900">Curated for You, via Amazon</h2>
+                <p class="text-lg text-gray-700 mb-4 leading-relaxed">
+                    Aura is your personal curator for the finest in luxury beauty. We've meticulously selected the best products from premium brands, all available for you through Amazon's trusted platform and reliable delivery.
+                </p>
+                <p class="text-md text-gray-600 italic">
+                    As an Amazon Associate, we earn from qualifying purchases. This partnership allows us to continue discovering and sharing the best in beauty, at no extra cost to you.
+                </D>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-900 text-gray-300 font-sans">
+        <div class="container mx-auto px-6 py-16">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                
+                <div class="md:col-span-2">
+                    <a href="index.html" class="text-3xl font-serif font-bold text-white">Aura</a>
+                    <p class="text-gray-400 mt-4 max-w-md">
+                        Your trusted source for curated luxury beauty, connected to Amazon's Luxury Stores.
+                    </p>
+                    <p class="text-xs text-gray-500 mt-6">
+                        © 2025 Aura Beauty. All rights reserved.
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold tracking-wider mb-4 uppercase">Explore</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-white">About Us</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Contact</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Privacy Policy</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold tracking-wider mb-4 uppercase">Follow Us</h4>
+                    <ul>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Instagram</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Pinterest</a></li>
+                        <li class="mb-2"><a href="#" class="hover:text-white">Facebook</a></li>
+                    </ul>
+                    <p class="text-xs text-gray-500 mt-8">
+                        <strong>Affiliate Disclosure:</strong> As an Amazon Associate, we earn from qualifying purchases.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </footer>
+
+    <button id="scrollToTopBtn" title="Go to top">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+        </svg>
+    </button>
+
+    <script>
+        const menuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('hidden');
+        };
+
+        menuButton.addEventListener('click', toggleMenu);
+
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.href.includes('#')) {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                }
+            });
+        });
+
+        const searchTriggerBtn = document.getElementById('search-trigger-btn');
+        const searchOverlay = document.getElementById('search-overlay');
+        const closeSearchBtn = document.getElementById('close-search-btn');
+        const searchForm = document.getElementById('amazon-search-form');
+        const searchInput = document.getElementById('amazon-search-input');
+        const affiliateTag = "YOUR_TAG-20"; 
+
+        const openSearch = () => {
+            searchOverlay.classList.remove('hidden');
+            searchOverlay.classList.add('flex');
+            searchInput.focus(); 
+        };
+
+        const closeSearch = () => {
+            searchOverlay.classList.add('hidden');
+            searchOverlay.classList.remove('flex');
+            searchInput.value = ''; 
+        };
+
+        const handleSearchSubmit = (event) => {
+            event.preventDefault(); 
+            const query = searchInput.value.trim();
+            if (query) {
+                const amazonSearchURL = `https://www.amazon.com/s?k=${encodeURIComponent(query)}&tag=${affiliateTag}`;
+                window.open(amazonSearchURL, '_blank'); 
+                closeSearch(); 
+            }
+        };
+
+        searchTriggerBtn.addEventListener('click', openSearch);
+        closeSearchBtn.addEventListener('click', closeSearch);
+        searchForm.addEventListener('submit', handleSearchSubmit);
+
+        searchOverlay.addEventListener('click', (event) => {
+            if (event.target === searchOverlay) {
+                closeSearch();
+            }
+        });
+        
+        const scrollTopBtn = document.getElementById('scrollToTopBtn');
+
+        const handleScroll = () => {
+            const scrollAmount = window.scrollY;
+            
+            if (scrollAmount > 100) {
+                scrollTopBtn.style.display = "flex";
+            } else {
+                scrollTopBtn.style.display = "none";
+            }
+        };
+        
+        window.addEventListener('scroll', handleScroll);
+
+        scrollTopBtn.onclick = function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        
+        const categoryCards = document.querySelectorAll('.category-card');
+        const navLinks = [
+            document.getElementById('skincare-link'),
+            document.getElementById('makeup-link'),
+            document.getElementById('fragrance-link'),
+            document.getElementById('skincare-link-mobile'),
+            document.getElementById('makeup-link-mobile'),
+            document.getElementById('fragrance-link-mobile')
+        ];
+
+        const highlightCard = (cardId) => {
+            categoryCards.forEach(card => {
+                if (card.id === cardId) {
+                    card.classList.add('category-card-highlighted');
+                } else {
+                    card.classList.remove('category-card-highlighted');
+                }
+            });
+            
+            const targetCard = document.getElementById(cardId);
+            if (targetCard) {
+                targetCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        };
+
+        navLinks.forEach(link => {
+            if(link) {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault(); 
+                    if (link.id.includes('skincare')) {
+                        highlightCard('skincare-card');
+                    } else if (link.id.includes('makeup')) {
+                        highlightCard('makeup-card');
+                    } else if (link.id.includes('fragrance')) {
+                        highlightCard('fragrance-card');
+                    }
+                });
+            }
+        });
+
+    </script>
+
+</body>
+</html>
